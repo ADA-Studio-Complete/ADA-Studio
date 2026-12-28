@@ -1,6 +1,6 @@
 # ADA - AFP Datastream Assistant
 
-**ADA (AFP Datastream Assistant)** is a Windows desktop application built with WPF and .NET 8.0 for analyzing, validating, comparing, and previewing IBM Advanced Function Presentation (AFP) and MO:DCA datastreams. It gives print engineers and CCM teams structural inspection, health diagnostics, semantic comparison, resource extraction, and an optional AI assistant, all working from the raw datastream down to hexadecimal offsets.
+**ADA (AFP Datastream Assistant)** is a Windows desktop application built with WPF and .NET 10.0 for analyzing, validating, comparing, and previewing IBM Advanced Function Presentation (AFP) and MO:DCA datastreams. It gives print engineers and CCM teams structural inspection, health diagnostics, semantic comparison, resource extraction, and an optional AI assistant, all working from the raw datastream down to hexadecimal offsets.
 
 ADA is organized into four workspaces across the top of the window: **Analyze**, **Inspect**, **Records**, and **Compare**.
 
@@ -94,7 +94,7 @@ ADA is organized into four workspaces across the top of the window: **Analyze**,
 ## ⚙️ Getting Started
 
 ### Prerequisites
-1. **.NET 8.0 SDK** with the Windows Desktop workload (WPF).
+1. **.NET 10.0 SDK** with the Windows Desktop workload (WPF).
 2. **An AI API key (optional):** ADA's default AI endpoint is Google Gemini's OpenAI-compatible API. Any OpenAI-compatible endpoint can be configured with **Setup AI...** in the gear menu.
 
 ### Configuring the AI Key
@@ -105,25 +105,185 @@ ADA looks for the key in this order:
 
 The key is sent as a Bearer token in the `Authorization` header.
 
-### Building & Running
-```bat
-dotnet build ADA.sln
-dotnet run --project ADA
+### Running
 ```
-
-### Running Tests
-```bat
-dotnet test ADA.Tests
+1. Download the package zip file
+2. Extract the software to a common location. This is primarily required (good idea) when multiple people are using the software.
+3. Find the file named appsettings.json and open it in your favorite editor.
+  - Update "InstallDirectory" to a common location for you and your team
+  - Update "SourceUncPath" with the location from nr 2
+4. Double click ADA.exe in the location from nr 2
+  - This will "install" the required files to the value you placed in "InstallDirectory". I like keeping ADA in my taskbar, but you do you.
+5. After it's copied, it will launch from your install directory. 
+6. It's going to ask if you want to configure your AI connection. Currently, if you say no, it will ask the next time you fire up ADA. I'll fix that.
+7. Should you have a new version of ADA, simply place all of the files in the directory from nr 2 and when you (or others) launch their version, it will push the update. (assuming their config is looking in that location)
 ```
-The `ADA.Tests` project uses xUnit and covers the health checks, font mapping, custom validation, search, TLE handling, settings, and semantic diff.
+---
+## **ADA is rock solid when it comes to her architecture. Her bones if you will.** 
+For anyone that's been around AFP for more than 10 minutes, you know how immensely complex this presentation architecture is. I've been enhancing ADA to align with my immediate needs as a developer. This has brought to life an amazing application, flawed, yes, but still amazing. As I think about the gaps, they fall into two categories:
 
-## 📁 Project Layout
-- `ADA/` — WPF application: `MainWindow.xaml` (main UI), `Services/` (parsing, health checks, validation, triage, AI, diff), `Models/`.
-- `ADA.Tests/` — xUnit test suite.
-- `definitions/structured_fields.json` — Structured field layouts used for field details and validation. Copied to the output folder at build time.
-- `docs/` — Technical specification and the user manual (`ADA_User_Manual.md`).
+1. **Parser-level** (affects rendering): IOCA, coordinates, state machine, character sets
+2. **Validator-level** (affects quality checks): Code page rules, overlay constraints, nesting limits
 
-## ⚠️ Known Limitations
-- **Embedded fonts:** Rendering uses font mapping. Embedded fonts in the datastream are not yet used for rendering. Type 1 (PFB) outline fonts are not supported for embedded rendering.
-- **Validation depth:** Page and image descriptors are checked, but image placement against page extents, PTOCA positions, presentation state, and code page applicability are not yet validated.
-- **Voice dictation:** Depends on the Windows Speech Recognition setup on your machine.
+#### 1. **Presentation State Machine** (Not implemented)
+- **Gap**: AFP defines strict state rules for active elements (images, overlays, page segments)
+- **Missing**: 
+  - Presentation object state validation (can you nest image objects? overlays in overlays?)
+  - Active environment group scope rules
+  - Text orientation and rotation state tracking
+  - Current point (CP) coordinate validation
+- **Spec**: MO:DCA §2.1-2.3
+- **Impact**: MEDIUM — affects rendering accuracy but not data integrity
+
+#### 2. **Code Page & Character Set Validation** (Partially implemented)
+- **Gap**: Only detects EBCDIC for resource names; doesn't validate character set applicability
+- **Missing**:
+  - FCS (Font Character Set) entry range validation
+  - Code page substitution rules
+  - CPGID default context rules
+  - Text rotation with encoding implications
+  - Bidirectional text handling
+- **Spec**: MO:DCA §4, FOCA §2
+- **Impact**: MEDIUM — affects text rendering fidelity
+
+#### 3. **Measurement Units & Coordinates** (Not implemented)
+- **Gap**: No validation of coordinate systems, unit conversions, or bounds
+- **Missing**:
+  - X/Y resolution validation (IDD, PGD)
+  - Page size limits (maximum addressable coordinates)
+  - Coordinate overflow/underflow detection
+  - Unit Base consistency across SFs
+  - Offset/dimension sanity checks
+- **Spec**: MO:DCA §3
+- **Impact**: HIGH — out-of-bounds coordinates are spec violations
+
+#### 4. **IOCA (Image) Validation** (Minimal)
+- **Gap**: ADA counts BIM but doesn't validate image structure
+- **Missing**:
+  - Image cell size consistency (IDD → image data)
+  - Compression type validation (TIFF, Group 4, etc.)
+  - Bit-per-pel sanity checks
+  - Image boundary validation
+  - Color space consistency
+- **Spec**: MO:DCA §6, IOCA specification
+- **Impact**: HIGH — many IOCA violations go undetected
+
+#### 5. **Graphics Object Validation** (Not implemented)
+- **Gap**: GDD/GDI structures recognized but not validated
+- **Missing**:
+  - Graphics instruction sequence validation
+  - Drawing order interpretation
+  - Geometric bounds checking
+  - Color palette consistency
+  - Shading/halftoning mode validation
+- **Spec**: MO:DCA §7
+- **Impact**: MEDIUM — graphics-heavy documents unvalidated
+
+#### 6. **Barcode Object Validation** (Not implemented)
+- **Gap**: BBC/BBI structures only counted
+- **Missing**:
+  - Barcode type validation (Code128, EAN, etc.)
+  - Data content vs. barcode type rules
+  - Module width/height ratios
+  - Quiet zone requirements
+- **Spec**: MO:DCA §5
+- **Impact**: LOW — less common, but violations missed
+
+#### 7. **Data Object Validation** (Not implemented)
+- **Gap**: OBD/OBI recognized but payload untouched
+- **Missing**:
+  - OLE/ActiveX object type validation
+  - Embedded object reference resolution
+  - Object stream integrity
+- **Spec**: MO:DCA §8
+- **Impact**: LOW — rare in modern AFP
+
+#### 8. **Overlay & Form Map Rules** (Partial)
+- **Gap**: Nesting is checked; complex composition rules are not
+- **Missing**:
+  - Overlay reference limits (can't overlay an overlay that's already active)
+  - Form map inclusion ordering constraints
+  - Repeating group occurrence limits
+  - Local identifier conflict detection (two MCF entries with same local ID)
+- **Spec**: MO:DCA §2.5
+- **Impact**: MEDIUM — allows some invalid compositions
+
+#### 9. **Presentation Text Details** (Minimal)
+- **Gap**: PTX control sequence parsing is limited
+- **Missing**:
+  - Absolute vs. relative positioning context
+  - Text shaping/ligature assumptions
+  - Font metric consistency
+  - Intercharacter spacing validation
+  - Relative coordinate bounds (can't go negative without explicit offset)
+- **Spec**: MO:DCA §4.2
+- **Impact**: MEDIUM — rendering fidelity issues
+
+#### 10. **Resource Scoping & Availability** (Partial)
+- **Gap**: Orphan detection works; scope rules incomplete
+- **Missing**:
+  - Resource scope hierarchy (page-level vs. document-level vs. library)
+  - Forward reference detection (using a resource before defining it)
+  - Default resource rules (what happens if font ID not found?)
+  - Segment scope violations
+- **Spec**: MO:DCA §2.4
+- **Impact**: MEDIUM — may render unexpectedly but don't error
+
+#### 11. **TLE-Specific Rules** (Implemented but basic)
+- **Gap**: Checks required/optional groups but not all constraints
+- **Missing**:
+  - TLE interaction rules (can APD follow APH?)
+  - Value range validation for TLE data
+  - TLE sequence ordering rules
+  - Timestamp/sequence consistency
+- **Spec**: AFP TLE specification
+- **Impact**: LOW — good coverage already
+
+#### 12. **Data Stream Encoding & Escape Sequences** (Not implemented)
+- **Gap**: Text is scanned but not fully decoded
+- **Missing**:
+  - SO/SI (Shift-Out/Shift-In) control pair validation
+  - Escape sequence validation in PTX
+  - CIDs (Composite Identifiers) in PTOCA
+  - Text run consistency across BPT/EPT boundaries
+- **Spec**: MO:DCA §4.3
+- **Impact**: MEDIUM — affects multilingual documents
+
+#### 13. **Measurement Unit Consistency** (Not validated)
+- **Gap**: No cross-SF unit validation
+- **Missing**:
+  - Unit base conflicts (what if PGD and IDD disagree on resolution?)
+  - Implicit unit defaults not checked
+  - Scale consistency (mixing 1200 DPI and 300 DPI objects)
+- **Spec**: MO:DCA §3.1
+- **Impact**: LOW-MEDIUM — usually implicit from document creation tool
+
+#### 14. **Medium Map & Finishing Validation** (Not implemented)
+- **Gap**: BMM/EMM/MPO/MPS recognized but rules not checked
+- **Missing**:
+  - Medium finishing command validation
+  - Bin selection consistency
+  - Staple/perforate hole placement rules
+  - Finishing instruction sequencing
+- **Spec**: MO:DCA §9
+- **Impact**: MEDIUM — affects job output but not core parsing
+
+#### 15. **Repeating Group Cardinality** (Not validated)
+- **Gap**: No check on how many times a repeating group can appear
+- **Missing**:
+  - Max occurrence limits for MCF triplets
+  - Composite object (COB) nesting depth
+  - Page overlay stack depth
+- **Spec**: Individual SF definitions
+- **Impact**: LOW-MEDIUM — most tools are permissive here
+
+---
+
+## **Summary by Impact**
+
+| Severity | Category | Impact |
+|----------|----------|--------|
+| 🔴 HIGH | IOCA validation, Coordinate bounds, State machine | Rendering wrong or crashes |
+| 🟡 MEDIUM | Graphics, TLE details, Overlay rules, Text shaping, Resource scoping, Finishing | Edge cases or incorrect output |
+| 🟢 LOW | Data objects, Barcode details, Unit defaults | Rare; usually handled implicitly |
+
