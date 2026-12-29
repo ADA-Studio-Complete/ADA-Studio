@@ -6,8 +6,7 @@ All rights reserved.
 
 ADA Studio is proprietary software.
 
-Unauthorized copying, modification, distribution,
-reverse engineering, sublicensing, or commercial
+Unauthorized copying, modification, reverse engineering, sublicensing, or commercial
 redistribution of this software is prohibited,
 except as expressly permitted by applicable law
 or a separate written license agreement.
