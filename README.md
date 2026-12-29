@@ -1,6 +1,6 @@
 # ADA | AFP Datastream Assistant
 
-**Making AFP a little less mysterious, one structured field at a time.**
+**Making AFP a little less mysterious, one structured field at a time.** Oh, my repo is only called ADA-Studio because some other jerk had the name I wanted LOL
 
 ADA (AFP Datastream Assistant) is a Windows desktop application built with **WPF and .NET 10** for analyzing, validating, comparing, and previewing IBM Advanced Function Presentation (AFP) and MO:DCA datastreams. Designed for print engineers, developers, and customer communications management (CCM) teams, ADA brings structural inspection, diagnostics, semantic comparison, resource extraction, and optional AI assistance together in one place, right down to hexadecimal offsets.
 
