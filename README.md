@@ -1,369 +1,353 @@
-# ADA - AFP Datastream Assistant
+# ADA | AFP Datastream Assistant
 
-**ADA (AFP Datastream Assistant)** is a Windows desktop application built with WPF and .NET 10.0 for analyzing, validating, comparing, and previewing IBM Advanced Function Presentation (AFP) and MO:DCA datastreams. It gives print engineers and CCM teams structural inspection, health diagnostics, semantic comparison, resource extraction, and an optional AI assistant, all working from the raw datastream down to hexadecimal offsets.
+**Making AFP a little less mysterious, one structured field at a time.**
+
+ADA (AFP Datastream Assistant) is a Windows desktop application built with **WPF and .NET 10** for analyzing, validating, comparing, and previewing IBM Advanced Function Presentation (AFP) and MO:DCA datastreams. Designed for print engineers, developers, and customer communications management (CCM) teams, ADA brings structural inspection, diagnostics, semantic comparison, resource extraction, and optional AI assistance together in one place, right down to hexadecimal offsets.
+
+> **Free to use.** ADA is available at no cost to anyone who finds her useful. Free use does not, by itself, grant permission to redistribute, modify, sell, or acquire the source code. See [Use and stewardship](#use-and-stewardship) below.
+
+## A personal note from ADA's creator
+
+First things first: **ADA is free to use.**
+
+Whether you're an AFP veteran, a developer trying to understand a stubborn datastream, or the unfortunate soul who inherited an AFP problem because everyone else stepped backward, you're welcome to give her a try. That's why she's here.
+
+### How we got here
+
+I've spent roughly **34 years in the print and mail industry**. AFP is an incredibly powerful architecture, with an equally impressive talent for making perfectly intelligent people question their career choices.
+
+ADA began as a way to make my own work easier. Somewhere along the way, she grew into something far more capable than I expected. I've enjoyed every minute of building her. Well, perhaps not *every* minute. Some debugging sessions deserve to remain classified.
+
+She's not perfect. She has rough edges, quirks, and a healthy to-do list. But she has a solid foundation, does some genuinely useful things, and I'm proud of what she's become.
+
+### What comes next?
+
+I expect to spend only another couple of years in the workforce. Eventually I'll trade development cycles and deadlines for chasing grandkids and trying not to break a hip.
+
+**When that day comes, I'd love to know ADA's story isn't ending simply because my professional career is.**
+
+I'd like to see her continue to grow in the hands of someone, or some organization, who shares my enthusiasm and sees not only what ADA is today, but what she could become.
+
+### The elephant in the room
+
+I never set out to monetize ADA. There was no business plan, software empire, or private island in the forecast. I built her because I needed her, thought others might benefit, and frankly love this stuff.
+
+But ADA has become more than a personal utility. I believe there's real value in the application and in the countless hours and industry experience behind it. While I'm not looking to get rich, simply handing over the source repository and intellectual property wouldn't feel fair to either of us.
+
+And yes, **AI has accelerated development enormously**. It's also sent me back to redo work I thought was finished. AI is a remarkable assistant, but it isn't a substitute for battle-tested industry knowledge. Those peculiar little corners of AFP still require someone who knows where the bodies are buried, figuratively speaking, of course. Whoever takes ADA forward will need to contribute real expertise and sweat equity.
+
+When the time comes, I'd be open to a **reasonable conversation about ADA's future stewardship and a potential transfer of the software and its intellectual property**. Nothing extravagant. Just an arrangement that recognizes the work already invested and gives her room to grow.
+
+**That possibility does not change my commitment to making ADA free for people to use today.**
+
+### The opportunity
+
+After more than three decades with AFP and production printing, I believe ADA could become something special in the right hands. Her capabilities are substantial, and while meaningful work remains, the foundation is there. My back can attest to how much lifting has already been done.
+
+If you're interested in using ADA, please do. If you're interested in helping shape her future, let's talk. No elaborate proposal or commitment required.
+
+- **ADA inquiries:** [inquire.about.ada.studio@gmail.com](mailto:inquire.about.ada.studio@gmail.com)
+- **Or my trusty personal address:** [darinhoch@gmail.com](mailto:darinhoch@gmail.com)
+
+Maybe you'll be the one to take the baton and help ADA write her next chapter. I can't think of a better ending to mine in this industry.
+
+Thanks for stopping by. I hope ADA makes your AFP days a little easier.
+
 ---
-# A Personal Note from ADA's Creator
 
-First things first: ADA is free to use.
+## At a glance
 
-If you've stumbled across this repository and think ADA might make your life a little easier, by all means, give her a try! Whether you're a seasoned AFP veteran, a developer trying to make sense of a particularly stubborn datastream, or someone who just drew the short straw and inherited an AFP-related problem, you're more than welcome to use ADA at absolutely no cost.
+ADA has four primary workspaces: **Analyze**, **Inspect**, **Records**, and **Compare**.
 
-That's why she's here.
+| Workspace | What you'll find |
+| --- | --- |
+| **Analyze** | Autonomous triage, MO:DCA health checks, custom rules, findings, and PDF reports |
+| **Inspect** | Structure tree, field details, hexdumps, search, resources, and page previews |
+| **Records** | TLE dashboard, validation, and extracted PTX text |
+| **Compare** | Semantic differences, visual highlighting, and vendor comparison reports |
 
-A Little Background, and a Look Ahead
+AI assistance is optional; the core deterministic analysis and diagnostics work without an AI key.
 
-I've spent roughly 34 years in the print and mail industry, and if there's one thing I've learned, it's that AFP is an incredibly powerful architecture with an equally incredible ability to make perfectly intelligent people question their career choices.
+## Key features
 
-ADA was born out of a simple desire to make working with AFP files easier. What started as a tool to address my own needs has grown into something far more capable than I originally imagined.
+### File summary
 
-And honestly? I've enjoyed every minute of building her.
+- Shows file name, size, document count, page count, and average pages per document. Here is an example of one of the rough edges. As it stands, ADA expects pages to be organized within a named group. This is the foundation for it's document counts. This isn't a show stopper, just an example of something that needs some polish. 
+- Lists resource groups, including Code Page Objects and Font Character Sets.
+- Automatically selects the first structured field to populate Inspect.
 
-She's not perfect. She has rough edges, occasional quirks, and a list of gthings that still need attention. But underneath all that is an application with a remarkably solid foundation and capabilities that I genuinely believe can make a difference for people working with AFP.
+### Analyze: diagnostics
 
-I'm proud of what she's become.
+- **Run Autonomous Triage:** Executes MO:DCA health checks, custom validation rules, and possible-cause tests. Use **Re-run Scan** after changes.
+- **Guided checklist:** Scan, review findings, investigate possible causes, and share results.
+- **Severity summary:** Error, Warning, and Info counts with an overall status badge.
+- **Possible causes:** Tests candidate explanations, prioritizes confirmed causes, suggests fixes, and lets you mark them reviewed.
+- **Full findings:** **View Full Scan Findings** opens a filterable Health Issues grid with severity, category, message, detail, and byte offset.
+- **Reporting:** Generate a PDF health report.
 
-So, What Does the Future Hold?
+### Custom validation rules
 
-Here's where things get a little more personal.
+Open **Gear → Custom Validation Rules...** to build rules without writing code.
 
-I only plan to remain in the workforce for another couple of years. And while I have no intention of abandoning ADA tomorrow, I recognize that eventually I'll be trading deadlines, development cycles, and debugging sessions for chasing grandkids and hoping I don't break a hip.
+- Nine condition types: field presence, field absence, value equals, value greater than, value less than, regex pattern match, count range, duplicate detection, and custom.
+- Configure severity (Info, Warning, Error), target structured field, category, and success/failure messages.
+- Starter templates: **No Orphan Objects**, **No Empty Pages**, and **No Duplicate Resource Names**.
+- **Test on current** checks a rule against the open file before saving.
+- Rules are stored in `appsettings.json` under `CustomValidationRules` and contribute to Diagnostics findings.
 
-When that day comes, I'd love to know that ADA's story isn't ending simply because my professional career is.
+### MO:DCA health checks
 
-Ideally, I'd like to see her continue to grow in the hands of an individual or organization that recognizes her potential and shares the same enthusiasm I've poured into creating her.
+- **Structure:** Begin/End pairing and nesting, page-context rules, minimum payload lengths, and triplet boundaries.
+- **Fonts:** Matches PTX Set Coded Font Local selections to MCF/ and sort with MCF-1 (LOL) mappings; reports unmapped IDs with control-sequence bytes. Another rough edge, I hadn't considered MCF-1s but I came across a test file that by-golly used them!  
+- **Resources:** Reports named references with no matching definition.
+- **Geometry:** Checks PGD unit bases, units per base, and page extents; checks IDD unit bases, resolution, and image size.
+- **Transparency:** Flags opaque OCD and GAD payloads as **Info / Not Validated**, rather than pretending they were checked.
 
-Someone who sees not just what ADA is today, but what she could become.
+### Inspect: search, structure, and hexdump
 
-Let's Talk About the Elephant in the Room
+- Persistent search bar at the top of Explore; filter by page and severity, toggle redaction/offset output, and export results from the collapsible **Search Results** panel.
+- Navigate **Document → Page Group → Page → Object** in the structure tree.
+- View hexadecimal data alongside ASCII/EBCDIC translations.
+- Inspect field offset, length, and repeating groups using `definitions/structured_fields.json`.
+- Move between structured fields with **<** and **>**; the tree selection follows.
 
-I never set out to monetize ADA.
+### Optional AI assistant
 
-There was no grand business plan, no dreams of building a software empire, and certainly no expectation that she'd become my ticket to a private island somewhere.
+- **Explain Field with AI** and **Explain Group Context** summarize selected structures in plain language.
+- **AI Find** accepts natural-language requests to locate triplets, PTX sequences, or structured fields.
+- A floating chat panel answers questions about MO:DCA, PTOCA, and IOCA.
+- **Ask ADA about this field** pins a selection for follow-up questions until **Clear field** or a new file; **View source** returns to the selected field.
+- Voice dictation uses Windows Speech Recognition.
+- The described request payload includes the question and field name, acronym, offset, length, and local schema definition, not raw bytes, parsed values, or file paths. **Use AI features only with non-sensitive AFP files**, and review the endpoint's data-handling policies before enabling them.
+- No key? No problem. Deterministic summaries and diagnostics remain available.
 
-I built her because I needed her, because I knew others could benefit from her, and because, quite frankly, I love this stuff.
+### Rendering and document display
 
-But somewhere along the way, ADA became something more than a personal utility.
+- Approximates printed pages on a WPF canvas using PTX coordinates, dimensions, inline rules, and STC variables. **A preview is not a certified production renderer.**
+- Maps AFP coded fonts (FOCA) to system fonts using `FontMappings` in `appsettings.json`, falling back to `DefaultFont`.
+- Supports MCF and MCF-1; reads MCF-1 font/code-page names as EBCDIC.
+- Decodes BRS resource names using EBCDIC IBM037.
+- Positions IOCA raster images and composites Include Page Overlay (IPO) references.
+- Provides previous/next navigation and **25%–400%** zoom.
+- **Show Placeholders** highlights containers, page segments, and barcodes; select one to jump to its definition in Inspect.
 
-Looking at what she's capable of today, I believe there's genuine value in what I've created. And while I'm not looking to get rich, I also don't believe that simply handing over countless hours of development, intellectual property, and the entire source code repository would be fair to either of us. And to be clear, AI is amazing and it has most certainly accelerated my development. It's also caused me to incur periods of major rework. We all need to remember, we're the secret sauce. We've been battled tested. We know about those little quirks hanging out in AFP land. So yes, AI could dramatically help the person that adopts ADA but you'll need to put in plenty of sweat equity.  
+### Inspect: resources and embedded containers
 
-So, when the time comes, I'd be open to discussing a reasonable arrangement that gives ADA the future she deserves while recognizing the work that brought her this far.
+- Tracks BOC/EOC containers, overlays, IPO references, and embedded IOCA, TIFF, JPEG, GIF, and PDF resources.
+- Displays definitions, references, and resource usage maps.
+- Previews images and PDFs, including multi-page PDFs.
+- Exports embedded objects with appropriate file extensions.
 
-Nothing extravagant. Nothing unreasonable. Just an honest conversation between people who recognize an opportunity.
+### Records: TLE dashboard and PTX text
 
-And to be absolutely clear, none of this changes my commitment to making ADA freely available for people to use today.
+- Aggregates Tag Logical Elements (TLEs) across documents/pages, with filtering and search.
+- **Run Validation** checks required, required-but-blank, and optional TLEs; configure lists with **Configure TLEs**.
+- Exports TLEs to CSV, one row per document group.
+- Extracts PTOCA TRN text fragments with document, page, PTX offset, font local ID, and character set name.
+- Filter, search, jump to a page by double-clicking, copy results, or export UTF-8 CSV.
 
-The Opportunity
+### Compare: semantic diff and vendor reports
 
-After more than three decades working with AFP and production printing, I feel pretty confident saying this:
+- Compare baseline and modified AFP files.
+- Detect added records, missing updates, and payload drift, while filtering selected byte noise using bypass lists and coordinate tolerances in pels.
+- Automatically selects the first difference; navigate with Prev/Next.
+- Highlights PTX differences by run, with hover details for baseline and comparison offsets.
+- Zoom from **25%–400%**, including Ctrl+mouse wheel.
+- Run batch vendor comparisons from a compare project and open the resulting report as a PDF.
+- Configure bypass lists and tolerances with **Configure**.
 
-In the right hands, ADA could become something truly special.
+### Settings and help
 
-Her architecture is solid. Her capabilities are already substantial. And while there's certainly work left to do, I believe the right person or organization could smooth out those remaining rough edges and turn ADA into a genuinely production-ready, commercially viable application.
+- **Gear:** Application Configuration (DPI, font mappings, diff bypass lists, tolerances), Custom Validation Rules, Setup AI, and Themes.
+- **Question mark:** Built-in help.
+- **Themes:** Light and Dark, using the BCBS brand palette.
 
-There is still some heavy lifting to be done, but my back can attest to how much has already been done.
+---
 
-What she needs now, and especially in the years ahead, is someone who sees the same potential I do.
+## Getting started
 
-Interested? Let's Have a Conversation.
+### Requirements
 
-If you're interested in using ADA, please do! That's what she's here for.
+- A supported Windows desktop environment.
+- **For building from source:** .NET 10 SDK and Windows Desktop/WPF tooling.
+- **For the packaged executable:** Use the runtime/dependencies included with or specified by the distributed package; the SDK is not necessarily required to run it.
+- **Optional:** An AI API key for AI-assisted features. The default configuration targets Google's Gemini OpenAI-compatible API; other OpenAI-compatible endpoints can be configured through **Gear → Setup AI...**.
 
-But if you've read this far and find yourself thinking about what ADA could become, or perhaps even envision yourself or your organization helping shape her future, I'd genuinely love to hear from you.
+### Install and run the packaged application
 
-No elaborate proposals necessary. No commitments. Just a conversation.
+1. Download the ADA package ZIP and extract **all** its files to a folder. For a team, a shared source location will  simplify updates.
+2. Open `appsettings.json` in a text editor.
+3. Set `InstallDirectory` to the desired local installation directory for each user. I use C:\ProgramData\ADA but you do you.
+4. Set `SourceUncPath` to the location containing the extracted distribution files. For a team deployment, use the shared source path accessible to users.
+5. Double-click `ADA.exe` in the extracted folder. ADA copies the required files to `InstallDirectory` and launches from there.
+6. ADA may prompt you to configure AI. You can decline and use the non-AI features. **Known quirk:** The prompt currently reappears on later launches if you decline.
+7. For a subsequent release, replace the files in the configured source location. Users whose configuration points there receive the updated files when they launch ADA.
 
-You can reach me at:
+**Tip:** Pin the installed ADA executable to your taskbar. I do. But you do you.
 
-inquire.about.ada.studio@gmail.com (or my humble, trusty address of darinhoch@gmail.com)
+**Deployment note:** Keep configuration values appropriate to your environment, and test the update workflow before rolling it out to a team.
 
-Who knows? Maybe you'll be the one to take the baton and help ADA write her next chapter.
+### Configure an AI key (optional)
 
-And if that happens, I couldn't think of a better ending to my own chapter in this industry.
+ADA checks these locations in order:
 
-Thanks for stopping by, and I hope ADA makes your life with AFP just a little bit easier.
-
-ADA is organized into four workspaces across the top of the window: **Analyze**, **Inspect**, **Records**, and **Compare**.
-
-## 🚀 Key Features
-
-### 📄 File Summary
-- Opening a file shows file name, size, document count, page count, and average pages per document.
-- Lists resource groups (for example Code Page Objects and Font Character Sets).
-- The first structured field is selected automatically, so the Inspect workspace is populated on open.
-
-### 🩺 Analyze: Diagnostics
-- **Scan the file:** Click **Run Autonomous Triage** to run the MO:DCA health checks, the custom validation rules, and the possible-cause tests. Click **Re-run Scan** after making changes.
-- **Guided checklist:** The Diagnostics panel walks through four steps: scan the file, review what was found, check the possible causes, and share the results.
-- **Severity summary:** The "Review what was found" box shows Error, Warning, and Info counts and an overall status badge.
-- **Possible causes:** ADA tests candidate causes against the findings. Confirmed causes are listed first, each with a suggested fix. Causes can be marked as reviewed.
-- **Full findings:** **View Full Scan Findings** opens the Health Issues grid with filtering. Each row shows Severity, Category, Message, Detail, and byte offset.
-- **Report:** Generate a PDF health report from the Diagnostics panel.
-
-### 🧩 Custom Validation Rules
-- Open from the gear icon → **Custom Validation Rules...**
-- Build rules without code. Nine condition types are available: field presence, field absence, value equals, value greater/less than, pattern match (regex), count range, duplicate detection, and custom.
-- Each rule has a severity (Info, Warning, or Error), a target structured field, success and failure messages, and a category.
-- Three starter templates are included: No Orphan Objects, No Empty Pages, and No Duplicate Resource Names.
-- **Test on current** runs a rule against the open file before you save it.
-- Rules are saved in `appsettings.json` under `CustomValidationRules`. Their findings are included in the Diagnostics counts and checklist.
-
-### 🔬 MO:DCA Health Checks
-- **Structural validation:** Begin/End pairing and nesting, page-context rules, minimum payload lengths, and triplet boundary checks.
-- **Font cross-references:** PTX fonts selected by Set Coded Font Local are matched against MCF and MCF-1 mappings. Unmapped font IDs are reported with the exact control-sequence bytes.
-- **Resource references:** Named resources that are referenced but never defined are reported.
-- **Page and image geometry:** PGD checks cover unit base codes, zero units per unit base, and zero page extent. IDD checks cover unit base codes, zero resolution, and zero image size.
-- **Raw-binary transparency:** Opaque payloads such as OCD and GAD are reported as Info / "Not Validated", so you can see exactly what was not checked.
-
-### 🔍 Search (Inspect workspace)
-- A persistent search bar sits at the top of the Explore panel and is available at all times.
-- Filter results by page and severity, and toggle redaction and offset output.
-- Results appear in a collapsible **Search Results** panel. Export them from the same bar.
-- The search bar is available from the Explore tab and needs no separate tab.
-
-### 🗂️ Inspect: Explore & Hexdump
-- Browse the hierarchy of the datastream (Document → Page Group → Page → Object) in the structure tree.
-- View hexdumps with ASCII/EBCDIC translations for any record or payload.
-- Field details (offset, length, repeating groups) come from `definitions/structured_fields.json`.
-- Step through structured fields with the **<** and **>** buttons. The tree selection follows automatically.
-
-### 💬 AI Assistant
-- **Explain fields and groups:** Click **Explain Field with AI** or **Explain Group Context** for a plain-language summary of a structure such as an Active Environment Group or a Map Coded Font.
-- **AI Find:** Locate triplets, PTX sequences, or fields with a natural-language query.
-- **Chat widget:** A floating chat panel (bottom-right) answers questions about MO:DCA structures, PTOCA controls, and IOCA parameters.
-- **Ask ADA about this field:** Pin the selected field to the chat. Follow-up questions stay scoped to that field until you click **Clear field** or load another file. Each answer has a **View source** link that reselects the field in the tree.
-- Requests include only your question and the field's name, acronym, offset, length, and local schema definition. Raw bytes, parsed values, and file paths are not sent. Still, use AI features only with non-sensitive AFP files.
-- **Voice dictation:** The microphone button beside the chat input dictates prompts using Windows Speech Recognition.
-- AI features are optional. Without a key, ADA still provides its deterministic summaries and diagnostics.
-
-### 🖼️ Rendering & Document Display
-- **Layout preview:** Parses PTX coordinates, dimensions, inline rules, and STC variables to approximate the printed page on a WPF canvas.
-- **Font mapping:** AFP coded fonts (FOCA) are mapped to system fonts with the `FontMappings` list in `appsettings.json`. Unmapped fonts fall back to `DefaultFont`.
-- **MCF and MCF-1:** Both Map Coded Font structured fields are supported. Font and code page names in MCF-1 are read as EBCDIC.
-- **EBCDIC resource detection:** Resource names in BRS structures are decoded as EBCDIC (IBM037).
-- **IOCA and overlays:** IOCA raster images are rendered at their positions, and Include Page Overlay (IPO) references are composited onto the page.
-- **Navigation and zoom:** Previous/Next page controls with a page counter, and zoom from 25% to 400%.
-- **Placeholders:** Show Placeholders highlights object containers, page segments, and barcodes. Click a placeholder to jump to its definition in Inspect.
-
-### 💎 Inspect: Resources & Embedded Containers
-- Tracks object containers (BOC/EOC), overlays, and IPO references. Maps embedded IOCA, TIFF, JPEG, GIF, and encapsulated PDF resources.
-- Shows Definitions and References for each resource and a resource usage map.
-- Native preview for images and PDFs, with multi-page navigation for PDFs.
-- Export any embedded object to disk with the correct file extension.
-
-### 🏷️ Records: TLE Dashboard & PTX Text
-- **TLE dashboard:** Aggregates Tag Logical Elements across documents and pages, with filtering and search.
-- **TLE validation:** Click **Run Validation** to check required, required-but-blank, and optional TLEs. The lists are configurable with **Configure TLEs**.
-- **TLE export:** Export all TLE data to CSV with one row per document group.
-- **PTX text extractor:** Extracts every PTOCA TRN text fragment with document, page, PTX offset, font local ID, and character set name.
-- Filter by document or page, highlight search matches, double-click a row to jump to its page, and copy or export the results to UTF-8 CSV.
-
-### 🔀 Compare: Semantic Diff & Vendor Report
-- Compare a baseline AFP file against a modified file.
-- **Semantic diff:** Identifies added records, missing updates, and payload-level drift. Byte noise is filtered with bypass lists and coordinate tolerances in pels.
-- **Navigation:** The first difference is selected automatically. Prev/Next moves between differences on each page.
-- **Highlighting:** PTX differences are highlighted run by run on the canvas, with hover detail showing baseline and comparison offsets.
-- **Zoom:** 25% to 400%, with Ctrl+mouse wheel support.
-- **Vendor compare:** Runs a batch compare from a compare project and produces a report that can be opened as a PDF.
-- Bypass lists and tolerances are configured with **Configure** in the Compare workspace.
-
-### ⚙️ Settings & Help
-- **Gear icon:** Application Configuration (DPI, font mappings, diff bypass list, tolerances), Custom Validation Rules, Setup AI, and Themes.
-- **Question mark icon:** Opens the built-in help panel.
-- **Themes:** Light and Dark modes, both in the BCBS brand palette.
-
-## ⚙️ Getting Started
-
-### Prerequisites
-1. **.NET 10.0 SDK** with the Windows Desktop workload (WPF).
-2. **An AI API key (optional):** ADA's default AI endpoint is Google Gemini's OpenAI-compatible API. Any OpenAI-compatible endpoint can be configured with **Setup AI...** in the gear menu.
-
-### Configuring the AI Key
-ADA looks for the key in this order:
 1. Environment variable `AZURE_OPENAI_API_KEY` or `ADA_AI_API_KEY`.
-2. A plaintext file named `ai_api_key.txt` in the application directory.
-3. A plaintext file named `.afp_ai_api_key` in your user profile directory (for example `C:\Users\username\`).
+2. `ai_api_key.txt` in the application directory.
+3. `.afp_ai_api_key` in your user profile (for example, `C:\Users\username\`).
 
-The key is sent as a Bearer token in the `Authorization` header.
+The key is sent as a Bearer token in the `Authorization` header. **Do not commit API keys or local secret files to GitHub.** Prefer an environment variable where practical, and review the security implications of plaintext key files.
 
-### Running
-```
-1. Download the package zip file
-2. Extract the software to a common location. This is primarily required (good idea) when multiple people are using the software.
-3. Find the file named appsettings.json and open it in your favorite editor.
-  - Update "InstallDirectory" to a common location for you and your team
-  - Update "SourceUncPath" with the location from nr 2
-4. Double click ADA.exe in the location from nr 2
-  - This will "install" the required files to the value you placed in "InstallDirectory". I like keeping ADA in my taskbar, but you do you.
-5. After it's copied, it will launch from your install directory. 
-6. It's going to ask if you want to configure your AI connection. Currently, if you say no, it will ask the next time you fire up ADA. I'll fix that.
-7. Should you have a new version of ADA, simply place all of the files in the directory from nr 2 and when you (or others) launch their version, it will push the update. (assuming their config is looking in that location)
-```
----
-## **ADA is rock solid when it comes to her architecture. Her bones if you will.** 
-For anyone that's been around AFP for more than 10 minutes, you know how immensely complex this presentation architecture is. I've been enhancing ADA to align with my immediate needs as a developer. This has brought to life an amazing application, flawed, yes, but still amazing. As I think about the gaps, they fall into two categories:
+### First things to try
 
-1. **Parser-level** (affects rendering): IOCA, coordinates, state machine, character sets
-2. **Validator-level** (affects quality checks): Code page rules, overlay constraints, nesting limits
-
-#### 1. **Presentation State Machine** (Not implemented)
-- **Gap**: AFP defines strict state rules for active elements (images, overlays, page segments)
-- **Missing**: 
-  - Presentation object state validation (can you nest image objects? overlays in overlays?)
-  - Active environment group scope rules
-  - Text orientation and rotation state tracking
-  - Current point (CP) coordinate validation
-- **Spec**: MO:DCA §2.1-2.3
-- **Impact**: MEDIUM — affects rendering accuracy but not data integrity
-
-#### 2. **Code Page & Character Set Validation** (Partially implemented)
-- **Gap**: Only detects EBCDIC for resource names; doesn't validate character set applicability
-- **Missing**:
-  - FCS (Font Character Set) entry range validation
-  - Code page substitution rules
-  - CPGID default context rules
-  - Text rotation with encoding implications
-  - Bidirectional text handling
-- **Spec**: MO:DCA §4, FOCA §2
-- **Impact**: MEDIUM — affects text rendering fidelity
-
-#### 3. **Measurement Units & Coordinates** (Not implemented)
-- **Gap**: No validation of coordinate systems, unit conversions, or bounds
-- **Missing**:
-  - X/Y resolution validation (IDD, PGD)
-  - Page size limits (maximum addressable coordinates)
-  - Coordinate overflow/underflow detection
-  - Unit Base consistency across SFs
-  - Offset/dimension sanity checks
-- **Spec**: MO:DCA §3
-- **Impact**: HIGH — out-of-bounds coordinates are spec violations
-
-#### 4. **IOCA (Image) Validation** (Minimal)
-- **Gap**: ADA counts BIM but doesn't validate image structure
-- **Missing**:
-  - Image cell size consistency (IDD → image data)
-  - Compression type validation (TIFF, Group 4, etc.)
-  - Bit-per-pel sanity checks
-  - Image boundary validation
-  - Color space consistency
-- **Spec**: MO:DCA §6, IOCA specification
-- **Impact**: HIGH — many IOCA violations go undetected
-
-#### 5. **Graphics Object Validation** (Not implemented)
-- **Gap**: GDD/GDI structures recognized but not validated
-- **Missing**:
-  - Graphics instruction sequence validation
-  - Drawing order interpretation
-  - Geometric bounds checking
-  - Color palette consistency
-  - Shading/halftoning mode validation
-- **Spec**: MO:DCA §7
-- **Impact**: MEDIUM — graphics-heavy documents unvalidated
-
-#### 6. **Barcode Object Validation** (Not implemented)
-- **Gap**: BBC/BBI structures only counted
-- **Missing**:
-  - Barcode type validation (Code128, EAN, etc.)
-  - Data content vs. barcode type rules
-  - Module width/height ratios
-  - Quiet zone requirements
-- **Spec**: MO:DCA §5
-- **Impact**: LOW — less common, but violations missed
-
-#### 7. **Data Object Validation** (Not implemented)
-- **Gap**: OBD/OBI recognized but payload untouched
-- **Missing**:
-  - OLE/ActiveX object type validation
-  - Embedded object reference resolution
-  - Object stream integrity
-- **Spec**: MO:DCA §8
-- **Impact**: LOW — rare in modern AFP
-
-#### 8. **Overlay & Form Map Rules** (Partial)
-- **Gap**: Nesting is checked; complex composition rules are not
-- **Missing**:
-  - Overlay reference limits (can't overlay an overlay that's already active)
-  - Form map inclusion ordering constraints
-  - Repeating group occurrence limits
-  - Local identifier conflict detection (two MCF entries with same local ID)
-- **Spec**: MO:DCA §2.5
-- **Impact**: MEDIUM — allows some invalid compositions
-
-#### 9. **Presentation Text Details** (Minimal)
-- **Gap**: PTX control sequence parsing is limited
-- **Missing**:
-  - Absolute vs. relative positioning context
-  - Text shaping/ligature assumptions
-  - Font metric consistency
-  - Intercharacter spacing validation
-  - Relative coordinate bounds (can't go negative without explicit offset)
-- **Spec**: MO:DCA §4.2
-- **Impact**: MEDIUM — rendering fidelity issues
-
-#### 10. **Resource Scoping & Availability** (Partial)
-- **Gap**: Orphan detection works; scope rules incomplete
-- **Missing**:
-  - Resource scope hierarchy (page-level vs. document-level vs. library)
-  - Forward reference detection (using a resource before defining it)
-  - Default resource rules (what happens if font ID not found?)
-  - Segment scope violations
-- **Spec**: MO:DCA §2.4
-- **Impact**: MEDIUM — may render unexpectedly but don't error
-
-#### 11. **TLE-Specific Rules** (Implemented but basic)
-- **Gap**: Checks required/optional groups but not all constraints
-- **Missing**:
-  - TLE interaction rules (can APD follow APH?)
-  - Value range validation for TLE data
-  - TLE sequence ordering rules
-  - Timestamp/sequence consistency
-- **Spec**: AFP TLE specification
-- **Impact**: LOW — good coverage already
-
-#### 12. **Data Stream Encoding & Escape Sequences** (Not implemented)
-- **Gap**: Text is scanned but not fully decoded
-- **Missing**:
-  - SO/SI (Shift-Out/Shift-In) control pair validation
-  - Escape sequence validation in PTX
-  - CIDs (Composite Identifiers) in PTOCA
-  - Text run consistency across BPT/EPT boundaries
-- **Spec**: MO:DCA §4.3
-- **Impact**: MEDIUM — affects multilingual documents
-
-#### 13. **Measurement Unit Consistency** (Not validated)
-- **Gap**: No cross-SF unit validation
-- **Missing**:
-  - Unit base conflicts (what if PGD and IDD disagree on resolution?)
-  - Implicit unit defaults not checked
-  - Scale consistency (mixing 1200 DPI and 300 DPI objects)
-- **Spec**: MO:DCA §3.1
-- **Impact**: LOW-MEDIUM — usually implicit from document creation tool
-
-#### 14. **Medium Map & Finishing Validation** (Not implemented)
-- **Gap**: BMM/EMM/MPO/MPS recognized but rules not checked
-- **Missing**:
-  - Medium finishing command validation
-  - Bin selection consistency
-  - Staple/perforate hole placement rules
-  - Finishing instruction sequencing
-- **Spec**: MO:DCA §9
-- **Impact**: MEDIUM — affects job output but not core parsing
-
-#### 15. **Repeating Group Cardinality** (Not validated)
-- **Gap**: No check on how many times a repeating group can appear
-- **Missing**:
-  - Max occurrence limits for MCF triplets
-  - Composite object (COB) nesting depth
-  - Page overlay stack depth
-- **Spec**: Individual SF definitions
-- **Impact**: LOW-MEDIUM — most tools are permissive here
+1. Open a non-sensitive AFP file and review the summary.
+2. In **Analyze**, select **Run Autonomous Triage** and inspect any findings.
+3. In **Inspect**, follow a structured field into the hexdump or preview.
+4. Explore TLEs and PTX text in **Records**, or compare two files in **Compare**.
+5. If you've configured AI, ask ADA about a selected field and follow **View source** back to the evidence.
 
 ---
 
-## **Summary by Impact**
+## Known limitations and development roadmap
 
-| Severity | Category | Impact |
-|----------|----------|--------|
-| 🔴 HIGH | IOCA validation, Coordinate bounds, State machine | Rendering wrong or crashes |
+**ADA has strong bones, but she isn't finished.** AFP is complicated, and this README should be as honest about the gaps as it is enthusiastic about the capabilities.
+
+The work falls broadly into two areas:
+
+- **Parser/rendering:** IOCA, coordinates, presentation state, character sets, and visual fidelity.
+- **Validation:** Code pages, overlays, resource scope, nesting, and specification-level constraints.
+
+The priorities below are the creator's working assessment, **not a guarantee that all other cases are fully validated**. “Not implemented,” “minimal,” and “partial” describe the specific validation coverage discussed here, not necessarily every related feature in ADA.
+
+### 1. Presentation state machine | Not implemented | Medium
+
+- **Gap:** Incomplete enforcement of presentation-state rules for images, overlays, page segments, and other active elements.
+- **To do:** Object nesting/state checks; Active Environment Group scope; text orientation/rotation state; current-point (CP) coordinate checks.
+- **Reference:** MO:DCA §§2.1–2.3.
+- **Why it matters:** Rendering fidelity and context-sensitive interpretation.
+
+### 2. Code page and character set validation | Partial | Medium
+
+- **Gap:** EBCDIC resource-name decoding exists, but broader character-set applicability checks are incomplete.
+- **To do:** FCS entry ranges; code-page substitution; CPGID defaults; rotation/encoding interactions; bidirectional text.
+- **Reference:** MO:DCA §4; FOCA §2.
+- **Why it matters:** Text fidelity.
+
+### 3. Measurement units and coordinates | Not implemented | High
+
+- **Gap:** Comprehensive coordinate-system, conversion, and bounds validation is missing.
+- **To do:** X/Y resolution checks across IDD/PGD; page size limits; overflow/underflow; cross-field unit bases; offset/dimension sanity checks.
+- **Reference:** MO:DCA §3.
+- **Why it matters:** Out-of-range geometry can produce invalid or misleading output.
+
+### 4. IOCA image validation | Minimal | High
+
+- **Gap:** Image structures are recognized, but payload-level checks are limited.
+- **To do:** Image-cell consistency; compression; bits per pel; image boundaries; color-space consistency.
+- **Reference:** MO:DCA §6; IOCA specification.
+- **Why it matters:** Image defects may escape detection.
+
+### 5. Graphics object validation | Not implemented | Medium
+
+- **Gap:** GDD/GDI structures are recognized without full instruction validation.
+- **To do:** Instruction sequences; drawing order; geometry bounds; color palettes; shading/halftoning modes.
+- **Reference:** MO:DCA §7.
+- **Why it matters:** Graphics-heavy output remains under-validated.
+
+### 6. Barcode object validation | Not implemented | Low
+
+- **Gap:** BBC/BBI structures are counted, not comprehensively checked.
+- **To do:** Symbology types; content compatibility; module dimensions; quiet zones.
+- **Reference:** MO:DCA §5.
+- **Why it matters:** Barcode-specific problems may be missed.
+
+### 7. Data object validation | Not implemented | Low
+
+- **Gap:** OBD/OBI payloads are recognized but not deeply inspected.
+- **To do:** OLE/ActiveX object types; embedded references; stream integrity.
+- **Reference:** MO:DCA §8.
+- **Why it matters:** Less-common embedded-object errors may go unnoticed.
+
+### 8. Overlay and form map rules | Partial | Medium
+
+- **Gap:** Basic nesting checks exist, but composition rules need work.
+- **To do:** Active overlay references; form-map ordering; repeating-group limits; duplicate MCF local identifiers.
+- **Reference:** MO:DCA §2.5.
+- **Why it matters:** Some invalid compositions may pass.
+
+### 9. Presentation text details | Minimal | Medium
+
+- **Gap:** PTX control parsing does not cover all positioning and font behavior.
+- **To do:** Absolute/relative positioning; shaping/ligatures; font metrics; intercharacter spacing; relative coordinate bounds.
+- **Reference:** MO:DCA §4.2.
+- **Why it matters:** Visual text fidelity.
+
+### 10. Resource scoping and availability | Partial | Medium
+
+- **Gap:** Orphan detection exists; full scope rules are incomplete.
+- **To do:** Page/document/library scope; forward references; missing-font defaults; segment scope violations.
+- **Reference:** MO:DCA §2.4.
+- **Why it matters:** Resource resolution and predictable rendering.
+
+### 11. TLE-specific rules | Basic implementation | Low
+
+- **Gap:** Required/optional TLE checks exist, but not every semantic constraint.
+- **To do:** TLE interactions (for example, APD/APH ordering); value ranges; sequence rules; timestamp consistency.
+- **Reference:** AFP TLE specification.
+- **Why it matters:** More complete metadata validation.
+
+### 12. Datastream encoding and escape sequences | Not implemented | Medium
+
+- **Gap:** Text scanning does not fully validate encoding controls.
+- **To do:** SO/SI pairs; PTX escape sequences; PTOCA composite identifiers; consistency across BPT/EPT boundaries.
+- **Reference:** MO:DCA §4.3.
+- **Why it matters:** Multilingual and complex text.
+
+### 13. Measurement-unit consistency | Not validated | Low–Medium
+
+- **Gap:** Cross-structured-field unit consistency is not comprehensively checked.
+- **To do:** PGD/IDD conflicts; implicit defaults; mixed-resolution scaling (for example, 1200 versus 300 DPI).
+- **Reference:** MO:DCA §3.1.
+- **Why it matters:** Subtle scaling errors.
+
+### 14. Medium map and finishing validation | Not implemented | Medium
+
+- **Gap:** BMM/EMM/MPO/MPS structures are recognized, but finishing rules are not checked.
+- **To do:** Finishing commands; bin selection; staple/perforation placement; instruction sequencing.
+- **Reference:** MO:DCA §9.
+- **Why it matters:** Physical job output and finishing behavior.
+
+### 15. Repeating-group cardinality | Not validated | Low–Medium
+
+- **Gap:** Maximum occurrence counts are not systematically enforced.
+- **To do:** MCF triplet counts; COB nesting depth; page overlay stack depth.
+- **Reference:** Individual structured-field definitions.
+- **Why it matters:** Invalid repetition and nesting can slip through.
+
+### Priority summary
+
+| Priority | Areas | Primary concern |
+| --- | --- | --- |
+| **High** | IOCA validation; coordinate bounds | Invalid geometry, missed image defects, rendering problems |
+| **Medium** | Presentation state; graphics; overlays; text; resource scope; finishing; encoding | Edge cases, incomplete checks, or incorrect output |
+| **Low to medium** | Unit consistency; repeating-group limits | Subtle or less common issues |
+| **Low** | Data objects; barcode details; extended TLE rules | Gaps in specialized validation |
+
+> **A reality check:** A clean scan means ADA did not find an issue within the checks she currently performs. It does **not** certify full AFP/MO:DCA compliance or guarantee print fidelity. She's helpful, not omniscient.
+
+---
+
+## Use and stewardship
+
+**Using ADA costs nothing.** The possibility of a future commercial stewardship arrangement concerns the software's continued development and ownership, not a fee for trying the currently distributed application.
+
+**Important:** This README is an introduction, not a software license. Any permissions to copy, redistribute, modify, sublicense, or commercialize ADA should be stated explicitly in the repository's applicable license or distribution terms. If no such terms are provided, don't assume those permissions are granted. For ownership or stewardship inquiries, use the contact addresses above.
+
+## Feedback and questions
+
+Found a rough edge, an unexpected result, or a particularly creative AFP file? Constructive feedback is welcome. Please avoid sharing confidential production datastreams, customer data, or credentials in public issues or messages.
+
+**ADA's mission is simple:** Make working with AFP files easier. She's not perfect, but she's pretty darn good at what she does.
+
 | 🟡 MEDIUM | Graphics, TLE details, Overlay rules, Text shaping, Resource scoping, Finishing | Edge cases or incorrect output |
 | 🟢 LOW | Data objects, Barcode details, Unit defaults | Rare; usually handled implicitly |
 
