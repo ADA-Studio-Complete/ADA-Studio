@@ -1,6 +1,86 @@
 # ADA - AFP Datastream Assistant
 
 **ADA (AFP Datastream Assistant)** is a Windows desktop application built with WPF and .NET 10.0 for analyzing, validating, comparing, and previewing IBM Advanced Function Presentation (AFP) and MO:DCA datastreams. It gives print engineers and CCM teams structural inspection, health diagnostics, semantic comparison, resource extraction, and an optional AI assistant, all working from the raw datastream down to hexadecimal offsets.
+---
+# A Personal Note from ADA's Creator
+
+First things first: ADA is free to use.
+
+If you've stumbled across this repository and think ADA might make your life a little easier, by all means, give her a try! Whether you're a seasoned AFP veteran, a developer trying to make sense of a particularly stubborn datastream, or someone who just drew the short straw and inherited an AFP-related problem, you're more than welcome to use ADA at absolutely no cost.
+
+That's why she's here.
+
+A Little Background, and a Look Ahead
+
+I've spent roughly 34 years in the print and mail industry, and if there's one thing I've learned, it's that AFP is an incredibly powerful architecture with an equally incredible ability to make perfectly intelligent people question their career choices.
+
+ADA was born out of a simple desire to make working with AFP files easier. What started as a tool to address my own needs has grown into something far more capable than I originally imagined.
+
+And honestly? I've enjoyed every minute of building her.
+
+She's not perfect. She has rough edges, occasional quirks, and a list of gthings that still need attention. But underneath all that is an application with a remarkably solid foundation and capabilities that I genuinely believe can make a difference for people working with AFP.
+
+I'm proud of what she's become.
+
+So, What Does the Future Hold?
+
+Here's where things get a little more personal.
+
+I only plan to remain in the workforce for another couple of years. And while I have no intention of abandoning ADA tomorrow, I recognize that eventually I'll be trading deadlines, development cycles, and debugging sessions for chasing grandkids and hoping I don't break a hip.
+
+When that day comes, I'd love to know that ADA's story isn't ending simply because my professional career is.
+
+Ideally, I'd like to see her continue to grow in the hands of an individual or organization that recognizes her potential and shares the same enthusiasm I've poured into creating her.
+
+Someone who sees not just what ADA is today, but what she could become.
+
+Let's Talk About the Elephant in the Room
+
+I never set out to monetize ADA.
+
+There was no grand business plan, no dreams of building a software empire, and certainly no expectation that she'd become my ticket to a private island somewhere.
+
+I built her because I needed her, because I knew others could benefit from her, and because, quite frankly, I love this stuff.
+
+But somewhere along the way, ADA became something more than a personal utility.
+
+Looking at what she's capable of today, I believe there's genuine value in what I've created. And while I'm not looking to get rich, I also don't believe that simply handing over countless hours of development, intellectual property, and the entire source code repository would be fair to either of us. And to be clear, AI is amazing and it has most certainly accelerated my development. It's also caused me to incur periods of major rework. We all need to remember, we're the secret sauce. We've been battled tested. We know about those little quirks hanging out in AFP land. So yes, AI could dramatically help the person that adopts ADA but you'll need to put in plenty of sweat equity.  
+
+So, when the time comes, I'd be open to discussing a reasonable arrangement that gives ADA the future she deserves while recognizing the work that brought her this far.
+
+Nothing extravagant. Nothing unreasonable. Just an honest conversation between people who recognize an opportunity.
+
+And to be absolutely clear, none of this changes my commitment to making ADA freely available for people to use today.
+
+The Opportunity
+
+After more than three decades working with AFP and production printing, I feel pretty confident saying this:
+
+In the right hands, ADA could become something truly special.
+
+Her architecture is solid. Her capabilities are already substantial. And while there's certainly work left to do, I believe the right person or organization could smooth out those remaining rough edges and turn ADA into a genuinely production-ready, commercially viable application.
+
+There is still some heavy lifting to be done, but my back can attest to how much has already been done.
+
+What she needs now, and especially in the years ahead, is someone who sees the same potential I do.
+
+Interested? Let's Have a Conversation.
+
+If you're interested in using ADA, please do! That's what she's here for.
+
+But if you've read this far and find yourself thinking about what ADA could become, or perhaps even envision yourself or your organization helping shape her future, I'd genuinely love to hear from you.
+
+No elaborate proposals necessary. No commitments. Just a conversation.
+
+You can reach me at:
+
+inquire.about.ada.studio@gmail.com (or my humble, trusty address of darinhoch@gmail.com)
+
+Who knows? Maybe you'll be the one to take the baton and help ADA write her next chapter.
+
+And if that happens, I couldn't think of a better ending to my own chapter in this industry.
+
+Thanks for stopping by, and I hope ADA makes your life with AFP just a little bit easier.
 
 ADA is organized into four workspaces across the top of the window: **Analyze**, **Inspect**, **Records**, and **Compare**.
 
