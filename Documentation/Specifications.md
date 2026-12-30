@@ -256,7 +256,7 @@ When `dotnet` is not on `PATH`, use:
 
 For documentation or generated-artifact changes, also inspect `git diff --check` and verify that linked files exist. Publishing invokes the PowerShell documentation-generation targets in `ADA/ADA.csproj`; run that path only when generated manuals/spec artifacts are intentionally part of the change.
 
-## References and Source of Truth
+## References and Source of Truth (only available if I transition the source repo)
 
 - [README](../README.md): user-facing feature and setup overview.
 - [ADA Technical Specification](ADA_Technical_Spec.md): implementation-oriented architecture and workflows.
